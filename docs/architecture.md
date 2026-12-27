@@ -436,6 +436,70 @@ core.set_read_noise(noise_thermal=0.0, noise_flicker=1.0)
 
 ---
 
+## The timed-lane path — an address in time
+
+`ktram_neural_core/torch/timed/`. Requires `torch`; byte device, CPU tensors.
+
+A rank cut reads a bank with a falling ramp. Each lane's comparator trips when the ramp crosses
+its output, and an arbiter emits the lane's address. The addresses say which lanes are active.
+The step at which each address arrives also says how strong the lane is. The timed-lane path
+keeps that step and uses it to carry magnitude from one bank to the next.
+
+**The sender sweep.** `sweep(bank, aat, T)` lowers `Vt` down a ramp of `T` steps, reads the bank
+at each step with its own `read` or `read_sampled`, and returns the **trip step** of every lane:
+the first cut the lane appears in, or 0 if it never trips. By default each step draws fresh read
+noise, which is what a strobed comparator does. The sender is an ordinary `Classifier`; its
+weights, WTA Groups and addresses do not change. `encode_float` produces the same trip steps from
+a float vector, as the digital stand-in for a first bank.
+
+**Dwell.** An arriving address enables one unit of the receiver until the frame ends. The unit is
+on for `dwell = T - trip + 1` clocks, which for a linear ramp is proportional to `(y - Vt)+`.
+`dwell_from_trip(trip, T, s)` rounds the trips to a tick grid of `s` steps, which leaves `T / s`
+levels. Banks in lockstep can pass the timing live (`stream`). Banks that run at different times
+store it as a record of addresses and intervals, `A1 D1 ... AN DN` (`record`), and replay it.
+
+**The dwell receiver.** `DwellClassifier` is a `Classifier` with an added read. An entry of its
+input names a unit crossbar, and the index inside the crossbar selects the layer, so a dwell
+tensor is `[batch, units, layers]`. Each lane holds its node at zero and integrates the current
+of every enabled unit onto a capacitor:
+
+```
+y = gain * Σ (Ga − Gb) * dwell / (GMAX * T * K),   clipped to [-1, 1]
+```
+
+The normal rank cut then reads the capacitor once. `gain` stands for `V·Δt/C`. This is a charge
+sum, not the divider of the ordinary read: there is no `Σ(Ga+Gb)` in the denominator, so the
+output swing depends on the gain, and it has to reach the rail for a fixed comparator noise not
+to matter. The read also takes a per-lane capacitor spread and a leakage per clock.
+
+**The write.** `adapt_dwell` reads with the dwell and then applies the same feedback as
+`Classifier.adapt`: one pulse on every active line, whatever its dwell. `write="dwell"` is the
+dwell-proportional write, kept for comparison; it learns worse. A batch sums its pulses and clamps
+once, which on dense input skips the saturation a device reaches frame by frame, so teach dense
+input at a batch of 16 or fewer.
+
+```python
+import torch
+from ktram_neural_core.torch import Classifier
+from ktram_neural_core.torch.timed import DwellClassifier, dwell_from_trip, sweep
+
+T = 64
+sender = Classifier(16, 4, 8, seed=0)                        # 16 lanes, 4 spaces of 8
+aat = torch.randint(0, 8, (5, 4))
+trip = sweep(sender, aat, T)                                 # [5, 16], 0 = never tripped
+dwell = dwell_from_trip(trip, T).unsqueeze(-1)               # [5, 16 units, 1 layer]
+receiver = DwellClassifier(10, 16, 1, seed=1, Vt=-1.0, N=1)  # 10 lanes over the 16 senders
+winner = receiver.read_dwell(dwell, T, gain=4.0)
+receiver.adapt_dwell(dwell, torch.randint(0, 10, (5, 1)), T, gain=4.0)
+```
+
+The enable latch, the integrating node and the capacitor are a model of a proposed receiver; it
+has not been verified on physical hardware. The experiments are in
+[`examples/an-address-in-time`](../python/examples/an-address-in-time/README.md), the companion to
+[Chapter 9: An Address in Time](https://knowm.ai/blog/an-address-in-time/).
+
+---
+
 ## `Neuron` — a partition (stub)
 
 `neuron.py`. A view over a sub-window of a lane's spaces (`offset`, `size`) — a software view,
