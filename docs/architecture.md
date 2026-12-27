@@ -112,7 +112,7 @@ Core(crossbar_rows, crossbar_cols,
 | `fidelity` | Crossbar fidelity strategy. Only `"ideal"` is implemented (no sneak paths / line resistance). |
 | `init` | Initial conductance distribution, e.g. `"medium"`, `"low"`, `"high"`, `"medium_noise"`. Full list below. |
 | `seed` | Seed for the one RNG that covers init noise and MSS switching. `None` = entropy-seeded. Pass a seed for reproducible runs and figures. |
-| `profile` | An `MSSProfile` (MSS model only); defaults to the idealized Knowm W+SDC profile. |
+| `profile` | An `MSSProfile` for the MSS model (defaults to the idealized Knowm W+SDC profile) or a `ByteProfile` for the byte model (`None` = the plain byte device). |
 | `forward_voltage` / `reverse_voltage` | Standard drive voltages. `None` = model-aware default. |
 | `forward_low_voltage` / `reverse_low_voltage` | Sub-threshold ("low") read voltages. `None` = model-aware default. |
 | `pulse_width` | Write/update time `dt` in seconds. `None` = model-aware default. |
@@ -280,6 +280,20 @@ Defaults are the idealized Knowm W+SDC device. Fields:
 | `temperature` | `298.0` | Device temperature (K). |
 
 Derived: `gmin`, `gmax`, and `vt` (the thermal voltage `kT/q`, ~0.0257 V at 298 K).
+
+### `ByteProfile` (byte only)
+
+Optional changes to the byte device's write arithmetic that make its mean step track the MSS
+model. Every field is off by default, and the default profile is bit-exact with the plain byte
+device and draws no random numbers. The torch modules do not support it.
+
+| Field | Default | Meaning |
+|---|---|---|
+| `stochastic` | `False` | Round the step `u` to `floor(u) + Bernoulli(u − floor(u))` in place of half-up rounding. One uniform draw per drive. |
+| `proportional` | `False` | Scale up-steps by `(255 − g)/127` and down-steps by `(g − 1)/127`. |
+| `rate` | `None` | `(barrier, vt, alpha)`: replace `dV` by `sign(dV) · 127 · alpha · logistic((|dV| − barrier)/vt)`. `alpha` is the pulse width over `tau`; `dt` is still ignored. |
+| `frac_bits` | `0` | Fractional state bits. The state is kept in units of `2^-frac_bits` of a byte unit. |
+| `read_floor` | `None` | Lowest conductance over the conductance range in the divider read. The byte device's is `1/254`; the default `MSSProfile`'s is `1/9`. Shifts `g()`, `GMIN` and `GMAX`; leaves the write step alone. |
 
 ### Initialization types (`init=`)
 

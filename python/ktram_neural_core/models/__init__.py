@@ -7,7 +7,7 @@ from .base import (
     init_conductance,
     java_round,
 )
-from .byte_model import ByteDevice
+from .byte_model import ByteDevice, ByteProfile
 from .float_model import FloatDevice
 from .mss_model import MSSDevice, MSSProfile
 from .rs_model import RSDevice
@@ -24,6 +24,7 @@ __all__ = [
     "Device",
     "FloatDevice",
     "ByteDevice",
+    "ByteProfile",
     "MSSDevice",
     "MSSProfile",
     "RSDevice",
