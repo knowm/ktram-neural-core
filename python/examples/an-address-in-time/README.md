@@ -20,26 +20,28 @@ cd python/examples/an-address-in-time
 python batch_and_write.py     # Figure 4 and the floating-point references, about 12 minutes
 python sparsity.py            # Figure 5, about 30 minutes; --k 64 runs one sparsity level
 python device_pulse.py        # the MSS and RS device check, seconds
-python figures.py             # Figures 1, 3, 4 and 5 from your results or the recorded run
+python figures.py             # Figures 1 to 5 from your results or the recorded run
 ```
 
-Two scripts use the banks taught in Chapter 8. Run that experiment once (about 26 minutes, and a
+Three scripts use the banks taught in Chapter 8. Run that experiment once (about 26 minutes, and a
 Fashion-MNIST download on first use), then:
 
 ```bash
 python ../mlp-assimilation/experiment.py
 
+python timing_resolution.py   # Figure 2 and the timing limits, about 4 minutes
 python gain_sweep.py          # Figure 3, capacitor spread and leakage, under a minute
 python chain.py               # a stage-2 bank taught from stage-1 timing, about 5 minutes
 ```
 
-Both take the newest Fashion-MNIST run under `../mlp-assimilation/figures/`, or the one passed
+All three take the newest Fashion-MNIST run under `../mlp-assimilation/figures/`, or the one passed
 with `--run`. Times are for two CPU threads. Results go to the ignored `figures/` directory.
 
 ## What each script reproduces
 
 | script | chapter section | numbers |
 |---|---|---|
+| `timing_resolution.py` | Timing resolution and its limits | Figure 2; Figure 2; r² of 0.998 at 16 ramp steps and 0.9998 at 64; agreement behind the comparator; the trip-step error up to 256 steps; the geometric ramp and the averaging divider |
 | `gain_sweep.py` | Signal swing must be large enough for the comparator | Figure 3; the clean read unchanged over a 64-fold gain range; 1% and 3% leakage |
 | `chain.py` | One write pulse per active line is enough | 0.845 agreement and 0.849 accuracy; the signed sweep that turns every line on and cannot be taught; the 0.002 cost of ±30% capacitor spread |
 | `batch_and_write.py` | One write pulse per active line is enough | Figure 4; 0.37 at batch 256, 0.74 at batch 16, 0.75 at batch 1; the full-resolution write that drives every synapse to its minimum; the references 0.886, 0.902 and 0.938 |
@@ -60,7 +62,7 @@ library's default comparator is 300 µV, so the scripts set the level explicitly
 
 ## Recorded run
 
-`reference-run.json` holds the complete output of the five experiment scripts. The
+`reference-run.json` holds the complete output of the six experiment scripts. The
 chapter's experiments ran on an earlier copy of this code, and the recorded run was checked
 against their saved results:
 
@@ -104,18 +106,34 @@ The Chapter 8 chain, with a fresh stage-2 bank taught from stage-1 timing:
 The ±30% spread is applied to the taught bank's reads. `adapt_dwell` does not take a spread, so
 the teaching step itself does not see it.
 
-`chain.py` and `gain_sweep.py` depend on the Chapter 8 banks you taught. A run with other library
+`timing_resolution.py`, `chain.py` and `gain_sweep.py` depend on the Chapter 8 banks you taught. A run with other library
 versions or thread counts can give slightly different banks and therefore slightly different
 numbers. The recorded run used the banks of the chapter.
+
+`timing_resolution.py` was also checked against the chapter's saved study:
+
+- With the study's noise stream replayed, the trip-step errors are identical, and so are the
+  scores of the Chapter 8 bank, the Gaussian set and the one-strong-lane set, to within 0.000001.
+- The script gives each sweep its own noise stream, so its noisy numbers differ from the study's.
+  On those three sources the largest difference is 0.004 in agreement and 0.001 in r².
+- The study drew its Laplace set from an unseeded stream, which cannot be repeated. The script
+  seeds that set, and its numbers differ by at most 0.008 in agreement and 0.005 in r².
+- Behind the comparator at 64 steps, the recorded run reads 99.5% for the timing code and 99.6%
+  for the floating-point outputs. The chapter gives 99.5% and 99.7%. The first-passage bias at
+  64 steps reads 0.011 steps against the chapter's 0.012.
+- The script reports the trip-step error. The chapter's figure of about 80 distinguishable
+  levels is a reading of that error, and no script computes it.
+
+Figure 2's coarse timing rounds the trip up to a grid of `s` steps and holds the unit on for
+`T - tick + 1` clocks, as the study did. The library's `dwell_from_trip(trip, T, s)`, which the
+other scripts use for 16 levels, holds it `s - 1` clocks longer. The two agree at full
+resolution. With the library's form, the dense sources read lower at coarse resolution: 0.88 to
+0.92 at 16 levels instead of 0.90 to 0.93.
 
 The device check covers the pulse response only. Teaching with the dwell-proportional write was
 run on the byte device, not on the MSS or RS models.
 
 ## Not included
 
-- **Timing resolution (Figure 2).** The study of r² against ramp steps, the synthetic input
-  sources, the geometric ramp, the averaging divider, and the estimate of about 80 usable levels
-  is not in this companion. The library has the pieces: `sweep`, `ramp(kind="geometric")` and
-  `dwell_from_trip` with a coarser tick.
 - **The Qwen3-0.6B motivation.** The attention and feed-forward tests the chapter opens with need
   a GPU and belong to the later chapters.

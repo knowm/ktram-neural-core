@@ -55,6 +55,26 @@ def timing_code(out):
     plt.close(fig)
 
 
+def resolution(out):
+    r = load("timing_resolution")["levels"]
+    fig, (alone, ax) = plt.subplots(1, 2, figsize=(7, 4.4), sharey=True, layout="constrained",
+                                    width_ratios=(1, 7))
+    sources = (("real", "Chapter 8 bank (sparse)"), ("gaussian", "Gaussian (dense)"),
+               ("laplace", "Laplace (dense)"), ("lone_strong", "one strong lane per group"))
+    for (source, label), (color, marker, _) in zip(sources, STYLE.values()):
+        rows = r[source]["rows"]
+        ax.plot([x["levels"] for x in rows], [x["agreement"] for x in rows], color=color, marker=marker, label=label)
+        alone.plot(0, r[source]["order_only"]["agreement"], color=color, marker=marker)
+    ax.axvline(16, color=MUTED, lw=1, ls="--", label="16 levels, 4 bits")
+    ax.set_xscale("log", base=2)
+    levels = [x["levels"] for x in r["real"]["rows"]]
+    ax.set_xticks(levels, [str(x) for x in levels])
+    ax.set(xlabel="Timing levels per frame", title="Winner agreement vs timing levels", ylim=(0, 1.03))
+    alone.set(ylabel="Winner agreement with the floating-point sum", xlim=(-0.6, 0.6))
+    alone.set_xticks([0], ["order\nonly"])
+    save(fig, out, "fig2-resolution-knob.png", ax, 2)
+
+
 def swing(out):
     r = load("gain_sweep")
     fig, ax = plt.subplots(figsize=(7, 4.4), layout="constrained")
@@ -104,6 +124,6 @@ def sparsity(out):
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "figures"
     out.mkdir(parents=True, exist_ok=True)
-    for draw in (timing_code, swing, batch_and_write, sparsity):
+    for draw in (timing_code, resolution, swing, batch_and_write, sparsity):
         draw(out)
     print(f"Figures written to {out}")

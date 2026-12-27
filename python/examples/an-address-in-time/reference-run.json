@@ -1395,5 +1395,464 @@
     }
    ]
   }
+ },
+ "timing_resolution": {
+  "ramp_steps": [
+   {
+    "steps": 16,
+    "r2": 0.9979405516813592,
+    "agreement": 0.98996875,
+    "agreement_comparator": 0.989,
+    "float_comparator": 0.9965625,
+    "trip_rms_steps": 0.26033237801119835,
+    "trip_rms_y": 0.016270773625699897,
+    "trip_bias_steps": -0.0003279487275589371,
+    "fired_per_image": 53.8985
+   },
+   {
+    "steps": 32,
+    "r2": 0.9994496156686457,
+    "agreement": 0.99478125,
+    "agreement_comparator": 0.99315625,
+    "float_comparator": 0.99678125,
+    "trip_rms_steps": 0.38046515119438257,
+    "trip_rms_y": 0.011889535974824455,
+    "trip_bias_steps": -0.0008244872719777389,
+    "fired_per_image": 53.927
+   },
+   {
+    "steps": 64,
+    "r2": 0.9998271272839726,
+    "agreement": 0.99646875,
+    "agreement_comparator": 0.9949375,
+    "float_comparator": 0.9960625,
+    "trip_rms_steps": 0.5440986464851112,
+    "trip_rms_y": 0.008501541351329862,
+    "trip_bias_steps": -0.010759428534004472,
+    "fired_per_image": 54.0105
+   },
+   {
+    "steps": 128,
+    "r2": 0.9999147307289253,
+    "agreement": 0.9975,
+    "agreement_comparator": 0.9960625,
+    "float_comparator": 0.99675,
+    "trip_rms_steps": 0.805429247662626,
+    "trip_rms_y": 0.006292415997364266,
+    "trip_bias_steps": -0.12069834749323126,
+    "fired_per_image": 54.1655
+   },
+   {
+    "steps": 256,
+    "r2": 0.999931000501146,
+    "agreement": 0.99778125,
+    "agreement_comparator": 0.99603125,
+    "float_comparator": 0.99665625,
+    "trip_rms_steps": 1.4197673712516445,
+    "trip_rms_y": 0.0055459662939517365,
+    "trip_bias_steps": -0.610617575650459,
+    "fired_per_image": 54.517
+   }
+  ],
+  "levels": {
+   "real": {
+    "rows": [
+     {
+      "levels": 1,
+      "r2": 0.7244475702337386,
+      "agreement": 0.9003125,
+      "agreement_comparator": 0.899875,
+      "float_comparator": 0.99665625
+     },
+     {
+      "levels": 2,
+      "r2": 0.8098574135341603,
+      "agreement": 0.8610625,
+      "agreement_comparator": 0.85978125,
+      "float_comparator": 0.9966875
+     },
+     {
+      "levels": 4,
+      "r2": 0.9679086047251336,
+      "agreement": 0.9530625,
+      "agreement_comparator": 0.95265625,
+      "float_comparator": 0.9966875
+     },
+     {
+      "levels": 8,
+      "r2": 0.9930475059671063,
+      "agreement": 0.97921875,
+      "agreement_comparator": 0.97940625,
+      "float_comparator": 0.996375
+     },
+     {
+      "levels": 16,
+      "r2": 0.9985987036476681,
+      "agreement": 0.9904375,
+      "agreement_comparator": 0.98996875,
+      "float_comparator": 0.9964375
+     },
+     {
+      "levels": 32,
+      "r2": 0.9997490624437606,
+      "agreement": 0.99571875,
+      "agreement_comparator": 0.99428125,
+      "float_comparator": 0.99678125
+     },
+     {
+      "levels": 64,
+      "r2": 0.9999483722379179,
+      "agreement": 0.99765625,
+      "agreement_comparator": 0.99571875,
+      "float_comparator": 0.996875
+     },
+     {
+      "levels": 128,
+      "r2": 0.9999519129688593,
+      "agreement": 0.99803125,
+      "agreement_comparator": 0.99596875,
+      "float_comparator": 0.99640625
+     },
+     {
+      "levels": 256,
+      "r2": 0.999931000501146,
+      "agreement": 0.99778125,
+      "agreement_comparator": 0.99590625,
+      "float_comparator": 0.9966875
+     }
+    ],
+    "order_only": {
+     "r2": 0.6148133639602513,
+     "agreement": 0.97940625,
+     "agreement_comparator": 0.97928125,
+     "float_comparator": 0.99653125
+    }
+   },
+   "gaussian": {
+    "rows": [
+     {
+      "levels": 1,
+      "r2": 0.6363202657127945,
+      "agreement": 0.45475,
+      "agreement_comparator": 0.4504375,
+      "float_comparator": 0.91509375
+     },
+     {
+      "levels": 2,
+      "r2": 0.5576018296459208,
+      "agreement": 0.41246875,
+      "agreement_comparator": 0.40571875,
+      "float_comparator": 0.91653125
+     },
+     {
+      "levels": 4,
+      "r2": 0.8958023459254015,
+      "agreement": 0.70003125,
+      "agreement_comparator": 0.69228125,
+      "float_comparator": 0.917625
+     },
+     {
+      "levels": 8,
+      "r2": 0.9775721558249927,
+      "agreement": 0.8550625,
+      "agreement_comparator": 0.83478125,
+      "float_comparator": 0.9155625
+     },
+     {
+      "levels": 16,
+      "r2": 0.9951605975733645,
+      "agreement": 0.93184375,
+      "agreement_comparator": 0.8934375,
+      "float_comparator": 0.9160625
+     },
+     {
+      "levels": 32,
+      "r2": 0.9989011539814514,
+      "agreement": 0.96578125,
+      "agreement_comparator": 0.9134375,
+      "float_comparator": 0.91678125
+     },
+     {
+      "levels": 64,
+      "r2": 0.999642607206863,
+      "agreement": 0.980125,
+      "agreement_comparator": 0.91446875,
+      "float_comparator": 0.91584375
+     },
+     {
+      "levels": 128,
+      "r2": 0.999744388979177,
+      "agreement": 0.98209375,
+      "agreement_comparator": 0.9149375,
+      "float_comparator": 0.9178125
+     },
+     {
+      "levels": 256,
+      "r2": 0.9997312252485674,
+      "agreement": 0.98240625,
+      "agreement_comparator": 0.918375,
+      "float_comparator": 0.91725
+     }
+    ],
+    "order_only": {
+     "r2": 0.952764928064484,
+     "agreement": 0.80228125,
+     "agreement_comparator": 0.78509375,
+     "float_comparator": 0.91846875
+    }
+   },
+   "laplace": {
+    "rows": [
+     {
+      "levels": 1,
+      "r2": 0.5059389953312273,
+      "agreement": 0.3754375,
+      "agreement_comparator": 0.3720625,
+      "float_comparator": 0.91928125
+     },
+     {
+      "levels": 2,
+      "r2": 0.5213666941814005,
+      "agreement": 0.3865625,
+      "agreement_comparator": 0.38196875,
+      "float_comparator": 0.91996875
+     },
+     {
+      "levels": 4,
+      "r2": 0.8504931532598061,
+      "agreement": 0.64546875,
+      "agreement_comparator": 0.63865625,
+      "float_comparator": 0.9199375
+     },
+     {
+      "levels": 8,
+      "r2": 0.9630849346028643,
+      "agreement": 0.81828125,
+      "agreement_comparator": 0.8010625,
+      "float_comparator": 0.91825
+     },
+     {
+      "levels": 16,
+      "r2": 0.99170505832446,
+      "agreement": 0.9121875,
+      "agreement_comparator": 0.88325,
+      "float_comparator": 0.91921875
+     },
+     {
+      "levels": 32,
+      "r2": 0.9981625420210639,
+      "agreement": 0.9583125,
+      "agreement_comparator": 0.90890625,
+      "float_comparator": 0.92025
+     },
+     {
+      "levels": 64,
+      "r2": 0.9994187897460953,
+      "agreement": 0.97659375,
+      "agreement_comparator": 0.91553125,
+      "float_comparator": 0.919875
+     },
+     {
+      "levels": 128,
+      "r2": 0.9995621457380448,
+      "agreement": 0.9795625,
+      "agreement_comparator": 0.918875,
+      "float_comparator": 0.9203125
+     },
+     {
+      "levels": 256,
+      "r2": 0.9995161105360151,
+      "agreement": 0.97896875,
+      "agreement_comparator": 0.9166875,
+      "float_comparator": 0.91921875
+     }
+    ],
+    "order_only": {
+     "r2": 0.8544907148507316,
+     "agreement": 0.655,
+     "agreement_comparator": 0.64753125,
+     "float_comparator": 0.9196875
+    }
+   },
+   "lone_strong": {
+    "rows": [
+     {
+      "levels": 1,
+      "r2": 0.24033454272461305,
+      "agreement": 0.2295,
+      "agreement_comparator": 0.22759375,
+      "float_comparator": 0.9198125
+     },
+     {
+      "levels": 2,
+      "r2": 0.9304490750037374,
+      "agreement": 0.7580625,
+      "agreement_comparator": 0.73678125,
+      "float_comparator": 0.91671875
+     },
+     {
+      "levels": 4,
+      "r2": 0.9265914023505841,
+      "agreement": 0.7515625,
+      "agreement_comparator": 0.7303125,
+      "float_comparator": 0.9186875
+     },
+     {
+      "levels": 8,
+      "r2": 0.950148412558458,
+      "agreement": 0.7935,
+      "agreement_comparator": 0.7699375,
+      "float_comparator": 0.9184375
+     },
+     {
+      "levels": 16,
+      "r2": 0.98813528231526,
+      "agreement": 0.89646875,
+      "agreement_comparator": 0.86678125,
+      "float_comparator": 0.9190625
+     },
+     {
+      "levels": 32,
+      "r2": 0.9976056182038435,
+      "agreement": 0.952375,
+      "agreement_comparator": 0.9055,
+      "float_comparator": 0.9205625
+     },
+     {
+      "levels": 64,
+      "r2": 0.9993217688440764,
+      "agreement": 0.9764375,
+      "agreement_comparator": 0.9143125,
+      "float_comparator": 0.91809375
+     },
+     {
+      "levels": 128,
+      "r2": 0.9994460589689396,
+      "agreement": 0.977875,
+      "agreement_comparator": 0.91778125,
+      "float_comparator": 0.91834375
+     },
+     {
+      "levels": 256,
+      "r2": 0.9993277965192461,
+      "agreement": 0.9768125,
+      "agreement_comparator": 0.9149375,
+      "float_comparator": 0.91934375
+     }
+    ],
+    "order_only": {
+     "r2": 0.46672085890828136,
+     "agreement": 0.357,
+     "agreement_comparator": 0.353375,
+     "float_comparator": 0.91875
+    }
+   }
+  },
+  "at_64_steps": {
+   "real": {
+    "linear": {
+     "r2": 0.9998271272839726,
+     "agreement": 0.99646875,
+     "agreement_comparator": 0.9949375,
+     "float_comparator": 0.9960625
+    },
+    "averaging_divider": {
+     "r2": 0.8845092348712349,
+     "agreement": 0.923375,
+     "agreement_comparator": 0.9230625,
+     "float_comparator": 0.996375
+    },
+    "geometric_vs_linear": {
+     "r2": 0.9378152966233522,
+     "agreement": 0.97228125,
+     "agreement_comparator": 0.97259375,
+     "float_comparator": 0.9960625
+    },
+    "geometric_vs_log": {
+     "r2": 0.9997654377047303,
+     "agreement": 0.9960625,
+     "agreement_comparator": 0.99440625,
+     "float_comparator": 0.9965
+    }
+   },
+   "gaussian": {
+    "linear": {
+     "r2": 0.9993516127585412,
+     "agreement": 0.97453125,
+     "agreement_comparator": 0.91228125,
+     "float_comparator": 0.91775
+    },
+    "averaging_divider": {
+     "r2": 0.45068431345980453,
+     "agreement": 0.3858125,
+     "agreement_comparator": 0.385625,
+     "float_comparator": 0.91778125
+    },
+    "geometric_vs_linear": {
+     "r2": 0.8892843276779206,
+     "agreement": 0.68715625,
+     "agreement_comparator": 0.67753125,
+     "float_comparator": 0.91775
+    },
+    "geometric_vs_log": {
+     "r2": 0.9992244980543549,
+     "agreement": 0.97071875,
+     "agreement_comparator": 0.906875,
+     "float_comparator": 0.913125
+    }
+   },
+   "laplace": {
+    "linear": {
+     "r2": 0.9988227382635628,
+     "agreement": 0.96571875,
+     "agreement_comparator": 0.912875,
+     "float_comparator": 0.92165625
+    },
+    "averaging_divider": {
+     "r2": 0.486609689913966,
+     "agreement": 0.4105,
+     "agreement_comparator": 0.41103125,
+     "float_comparator": 0.92015625
+    },
+    "geometric_vs_linear": {
+     "r2": 0.8493621124270836,
+     "agreement": 0.64696875,
+     "agreement_comparator": 0.63625,
+     "float_comparator": 0.92165625
+    },
+    "geometric_vs_log": {
+     "r2": 0.9982120423039008,
+     "agreement": 0.95971875,
+     "agreement_comparator": 0.905,
+     "float_comparator": 0.91690625
+    }
+   },
+   "lone_strong": {
+    "linear": {
+     "r2": 0.9983631120365436,
+     "agreement": 0.96203125,
+     "agreement_comparator": 0.9111875,
+     "float_comparator": 0.9178125
+    },
+    "averaging_divider": {
+     "r2": 0.9379495230058477,
+     "agreement": 0.75675,
+     "agreement_comparator": 0.75521875,
+     "float_comparator": 0.92040625
+    },
+    "geometric_vs_linear": {
+     "r2": 0.7099057359121654,
+     "agreement": 0.51890625,
+     "agreement_comparator": 0.51190625,
+     "float_comparator": 0.9178125
+    },
+    "geometric_vs_log": {
+     "r2": 0.9946319414992746,
+     "agreement": 0.9293125,
+     "agreement_comparator": 0.88484375,
+     "float_comparator": 0.9055625
+    }
+   }
+  }
  }
 }
