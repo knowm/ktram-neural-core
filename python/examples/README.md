@@ -36,6 +36,11 @@ examples/
   mlp-assimilation/      # companion to "Chapter 8: Assimilation of a MLP"
     experiment.py        #   frozen teacher -> learned interfaces -> local lane teaching
     figures.py           #   recorded article figures or a new run's results
+  an-address-in-time/    # companion to "Chapter 9: An Address in Time"
+    batch_and_write.py   #   magnitude carried by address timing: batch size and write strength
+    sparsity.py          #   the same task as the input becomes sparse
+    chain.py             #   a stage-2 bank taught from the Chapter 8 stage-1 bank's timing
+    figures.py           #   the chapter's figures from the recorded or a new run
   instructions/
     compare_instructions.ipynb
   device-physics/
@@ -48,6 +53,9 @@ keep lesson-specific code in the lesson folder.
 
 The [MLP assimilation experiment](mlp-assimilation/README.md) includes an offline
 smoke run, a full Fashion-MNIST comparison, and inference checkpoints.
+
+The [address timing experiments](an-address-in-time/README.md) run on a CPU. Two of the scripts
+read the banks taught by the MLP assimilation run.
 
 ## Running
 
