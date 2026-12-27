@@ -68,6 +68,7 @@ cd python && pip install -e ".[examples,dev]"
 python examples/single-synapse/figures.py     # writes examples/single-synapse/figures/ (gitignored)
 python examples/iris-classifier/benchmark.py   # a classifier benchmark report
 python examples/an-address-in-time/batch_and_write.py  # magnitude carried by address timing (needs torch)
+python examples/the-assimilation-tile/smoke.py  # a small matrix converted to the tile and taught (needs torch)
 pytest                                          # the unit + behavioral suite
 ```
 

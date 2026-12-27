@@ -1,0 +1,434 @@
+{
+ "about": "Settings and results of the chapter's GPU runs. KL is for the whole model with the listed layers replaced; bank_error is the normalized squared error against the float stand-in.",
+ "runs": {
+  "qwen3-0.6b": {
+   "settings": {"model": "qwen3-0.6b", "layers": [0, 14]},
+   "kl": {
+    "stand_in": 0.000431,
+    "stand_in_position0_computed": 0.006551,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.000389, "stored": 0.016252},
+     "14": {"computed": 0.006134, "stored": 4.2e-05}
+    },
+    "rounded_4_bit": 0.066078,
+    "rounded_6_bit": 0.003966,
+    "rounded_8_bit": 0.000227,
+    "lanes_clean": 0.009476,
+    "lanes_noisy": 0.010757,
+    "lanes_clean_by_layer": {"0": 0.008769, "14": 0.00084}
+   },
+   "banks": {
+    "L0.q_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 32, "tokens": 523776, "bank_error": 0.00634, "bank_error_noisy": 0.006752},
+    "L0.k_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 32, "tokens": 523776, "bank_error": 0.006314, "bank_error_noisy": 0.006769},
+    "L0.v_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 32, "tokens": 523776, "bank_error": 0.005334, "bank_error_noisy": 0.005943},
+    "L0.o_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 16, "tokens": 523776, "bank_error": 0.002388, "bank_error_noisy": 0.002848},
+    "L0.gate_proj": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.001591, "bank_error_noisy": 0.002144},
+    "L0.up_proj": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.001902, "bank_error_noisy": 0.002552},
+    "L0.down_proj": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.003067, "bank_error_noisy": 0.004082},
+    "L14.q_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 16, "tokens": 523776, "bank_error": 0.002829, "bank_error_noisy": 0.003456},
+    "L14.k_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 523776, "bank_error": 0.001914, "bank_error_noisy": 0.002336},
+    "L14.v_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 523776, "bank_error": 0.002259, "bank_error_noisy": 0.002731},
+    "L14.o_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 16, "tokens": 523776, "bank_error": 0.007449, "bank_error_noisy": 0.008703},
+    "L14.gate_proj": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.002338, "bank_error_noisy": 0.002995},
+    "L14.up_proj": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.002495, "bank_error_noisy": 0.003185},
+    "L14.down_proj": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.003284, "bank_error_noisy": 0.004267}
+   }
+  },
+  "qwen3-1.7b": {
+   "settings": {"model": "qwen3-1.7b", "layers": [0, 14], "teach_rows": 184},
+   "note": "The run was planned for 512 rows and stopped at a time limit after 184.",
+   "kl": {
+    "stand_in": 0.000339,
+    "stand_in_position0_computed": 0.0071,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.000294, "stored": 0.019765},
+     "14": {"computed": 0.006804, "stored": 4.4e-05}
+    },
+    "rounded_4_bit": 0.055428,
+    "rounded_6_bit": 0.002893,
+    "rounded_8_bit": 0.000184,
+    "lanes_clean": 0.006976,
+    "lanes_noisy": 0.007642,
+    "lanes_clean_by_layer": {"0": 0.006064, "14": 0.00088}
+   },
+   "banks": {
+    "L0.q_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 32, "tokens": 188232, "bank_error": 0.003249, "bank_error_noisy": 0.003585},
+    "L0.k_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 32, "tokens": 188232, "bank_error": 0.00368, "bank_error_noisy": 0.004083},
+    "L0.v_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 32, "tokens": 188232, "bank_error": 0.004159, "bank_error_noisy": 0.004659},
+    "L0.o_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 188232, "bank_error": 0.0039, "bank_error_noisy": 0.004412},
+    "L0.gate_proj": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 188232, "bank_error": 0.001247, "bank_error_noisy": 0.001665},
+    "L0.up_proj": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 188232, "bank_error": 0.001387, "bank_error_noisy": 0.001855},
+    "L0.down_proj": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 188232, "bank_error": 0.004939, "bank_error_noisy": 0.006251},
+    "L14.q_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 188232, "bank_error": 0.001635, "bank_error_noisy": 0.002156},
+    "L14.k_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 16, "tokens": 188232, "bank_error": 0.0009257, "bank_error_noisy": 0.001223},
+    "L14.v_proj": {"gain": 64.0, "tiles": 128, "weights": 2097152, "gate": 16, "tokens": 188232, "bank_error": 0.001222, "bank_error_noisy": 0.001601},
+    "L14.o_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 188232, "bank_error": 0.00975, "bank_error_noisy": 0.01098},
+    "L14.gate_proj": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 188232, "bank_error": 0.00204, "bank_error_noisy": 0.002656},
+    "L14.up_proj": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 188232, "bank_error": 0.002172, "bank_error_noisy": 0.002825},
+    "L14.down_proj": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 188232, "bank_error": 0.003942, "bank_error_noisy": 0.004997}
+   }
+  },
+  "llama-3.2-1b": {
+   "settings": {"model": "llama-3.2-1b", "layers": [0, 8], "teach_rows": 116},
+   "note": "The run was planned for 512 rows and stopped at a time limit after 116.",
+   "kl": {
+    "stand_in": 0.000328,
+    "stand_in_position0_computed": 0.012364,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.007546, "stored": 0.000236},
+     "8": {"computed": 0.00463, "stored": 9.1e-05}
+    },
+    "rounded_4_bit": 0.09476,
+    "rounded_6_bit": 0.002952,
+    "rounded_8_bit": 0.000181,
+    "lanes_clean": 0.006399,
+    "lanes_noisy": 0.007375,
+    "lanes_clean_by_layer": {"0": 0.004297, "8": 0.002091}
+   },
+   "banks": {
+    "L0.q_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 32, "tokens": 118668, "bank_error": 0.001874, "bank_error_noisy": 0.002066},
+    "L0.k_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 32, "tokens": 118668, "bank_error": 0.00192, "bank_error_noisy": 0.002134},
+    "L0.v_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 118668, "bank_error": 0.002162, "bank_error_noisy": 0.002671},
+    "L0.o_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 118668, "bank_error": 0.01651, "bank_error_noisy": 0.01698},
+    "L0.gate_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 118668, "bank_error": 0.001776, "bank_error_noisy": 0.00237},
+    "L0.up_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 118668, "bank_error": 0.001907, "bank_error_noisy": 0.002556},
+    "L0.down_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 118668, "bank_error": 0.003568, "bank_error_noisy": 0.004761},
+    "L8.q_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 118668, "bank_error": 0.001264, "bank_error_noisy": 0.001645},
+    "L8.k_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 118668, "bank_error": 0.0008203, "bank_error_noisy": 0.001076},
+    "L8.v_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 118668, "bank_error": 0.001727, "bank_error_noisy": 0.002253},
+    "L8.o_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 118668, "bank_error": 0.02072, "bank_error_noisy": 0.02201},
+    "L8.gate_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 118668, "bank_error": 0.001754, "bank_error_noisy": 0.002259},
+    "L8.up_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 118668, "bank_error": 0.00211, "bank_error_noisy": 0.002708},
+    "L8.down_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 118668, "bank_error": 0.004659, "bank_error_noisy": 0.006051}
+   }
+  },
+  "smollm2-360m": {
+   "settings": {"model": "smollm2-360m", "layers": [0, 16]},
+   "kl": {
+    "stand_in": 0.00025,
+    "stand_in_position0_computed": 0.000276,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.000225, "stored": 0.00687},
+     "16": {"computed": 5e-05, "stored": 2.5e-05}
+    },
+    "rounded_4_bit": 0.033454,
+    "rounded_6_bit": 0.001464,
+    "rounded_8_bit": 8.2e-05,
+    "lanes_clean": 1.078086,
+    "lanes_noisy": 1.207425,
+    "lanes_clean_by_layer": {"0": 1.016217, "16": 0.00039}
+   },
+   "banks": {
+    "L0.q_proj": {"gain": 32.0, "tiles": 64, "weights": 921600, "gate": 32, "tokens": 523776, "bank_error": 0.004708, "bank_error_noisy": 0.004919},
+    "L0.k_proj": {"gain": 32.0, "tiles": 24, "weights": 307200, "gate": 32, "tokens": 523776, "bank_error": 0.003019, "bank_error_noisy": 0.003208},
+    "L0.v_proj": {"gain": 64.0, "tiles": 24, "weights": 307200, "gate": 32, "tokens": 523776, "bank_error": 0.008491, "bank_error_noisy": 0.008817},
+    "L0.o_proj": {"gain": 64.0, "tiles": 64, "weights": 921600, "gate": 16, "tokens": 523776, "bank_error": 0.05871, "bank_error_noisy": 0.05862},
+    "L0.gate_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 16, "tokens": 523776, "bank_error": 0.002334, "bank_error_noisy": 0.002482},
+    "L0.up_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 32, "tokens": 523776, "bank_error": 0.008227, "bank_error_noisy": 0.008671},
+    "L0.down_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 32, "tokens": 523776, "bank_error": 0.01493, "bank_error_noisy": 0.0155},
+    "L16.q_proj": {"gain": 64.0, "tiles": 64, "weights": 921600, "gate": 16, "tokens": 523776, "bank_error": 0.00218, "bank_error_noisy": 0.00282},
+    "L16.k_proj": {"gain": 64.0, "tiles": 24, "weights": 307200, "gate": 16, "tokens": 523776, "bank_error": 0.001769, "bank_error_noisy": 0.002309},
+    "L16.v_proj": {"gain": 64.0, "tiles": 24, "weights": 307200, "gate": 16, "tokens": 523776, "bank_error": 0.001925, "bank_error_noisy": 0.002508},
+    "L16.o_proj": {"gain": 64.0, "tiles": 64, "weights": 921600, "gate": 16, "tokens": 523776, "bank_error": 0.004231, "bank_error_noisy": 0.005002},
+    "L16.gate_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 16, "tokens": 523776, "bank_error": 0.002259, "bank_error_noisy": 0.002942},
+    "L16.up_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 16, "tokens": 523776, "bank_error": 0.002418, "bank_error_noisy": 0.00313},
+    "L16.down_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 16, "tokens": 523776, "bank_error": 0.003586, "bank_error_noisy": 0.004606}
+   }
+  },
+  "smollm2-360m-short-windows": {
+   "settings": {"model": "smollm2-360m", "layers": [0], "short_windows": 16},
+   "kl": {
+    "stand_in": 0.000225,
+    "stand_in_position0_computed": 0.000225,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.000225, "stored": 0.00687}
+    },
+    "rounded_4_bit": 0.026122,
+    "rounded_6_bit": 0.000999,
+    "rounded_8_bit": 5.7e-05,
+    "lanes_clean": 0.155254,
+    "lanes_noisy": 0.151378
+   },
+   "banks": {
+    "L0.q_proj": {"gain": 32.0, "tiles": 64, "weights": 921600, "gate": 32, "tokens": 1048064, "bank_error": 0.00575, "bank_error_noisy": 0.005957},
+    "L0.k_proj": {"gain": 32.0, "tiles": 24, "weights": 307200, "gate": 32, "tokens": 1048064, "bank_error": 0.003949, "bank_error_noisy": 0.004134},
+    "L0.v_proj": {"gain": 64.0, "tiles": 24, "weights": 307200, "gate": 32, "tokens": 1048064, "bank_error": 0.01003, "bank_error_noisy": 0.01043},
+    "L0.o_proj": {"gain": 64.0, "tiles": 64, "weights": 921600, "gate": 16, "tokens": 1048064, "bank_error": 0.01507, "bank_error_noisy": 0.01512},
+    "L0.gate_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 16, "tokens": 1048064, "bank_error": 0.002456, "bank_error_noisy": 0.002593},
+    "L0.up_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 16, "tokens": 1048064, "bank_error": 0.01184, "bank_error_noisy": 0.01225},
+    "L0.down_proj": {"gain": 64.0, "tiles": 160, "weights": 2457600, "gate": 32, "tokens": 1048064, "bank_error": 0.01552, "bank_error_noisy": 0.01607}
+   }
+  },
+  "olmo-2-1b": {
+   "settings": {"model": "olmo-2-1b", "layers": [0, 8], "teach_rows": 92},
+   "note": "The run was planned for 512 rows and stopped at a time limit after 92.",
+   "kl": {
+    "stand_in": 0.000326,
+    "stand_in_position0_computed": 0.000326,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.000117, "stored": 0.003404},
+     "8": {"computed": 0.000206, "stored": 0.000247}
+    },
+    "rounded_4_bit": 0.025963,
+    "rounded_6_bit": 0.001309,
+    "rounded_8_bit": 7.6e-05,
+    "lanes_clean": 0.011748,
+    "lanes_noisy": 0.013052,
+    "lanes_clean_by_layer": {"0": 0.001604, "8": 0.010328}
+   },
+   "banks": {
+    "L0.q_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.001625, "bank_error_noisy": 0.002097},
+    "L0.k_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.001534, "bank_error_noisy": 0.001961},
+    "L0.v_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.001695, "bank_error_noisy": 0.002162},
+    "L0.o_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.005971, "bank_error_noisy": 0.006343},
+    "L0.gate_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 94116, "bank_error": 0.001386, "bank_error_noisy": 0.00181},
+    "L0.up_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 94116, "bank_error": 0.002104, "bank_error_noisy": 0.002768},
+    "L0.down_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 94116, "bank_error": 0.0006174, "bank_error_noisy": 0.0008005},
+    "L8.q_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.004269, "bank_error_noisy": 0.004849},
+    "L8.k_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.003976, "bank_error_noisy": 0.004537},
+    "L8.v_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.00418, "bank_error_noisy": 0.004754},
+    "L8.o_proj": {"gain": 128.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 94116, "bank_error": 0.06622, "bank_error_noisy": 0.06944},
+    "L8.gate_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 94116, "bank_error": 0.00345, "bank_error_noisy": 0.004017},
+    "L8.up_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 94116, "bank_error": 0.004228, "bank_error_noisy": 0.004871},
+    "L8.down_proj": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 94116, "bank_error": 0.003465, "bank_error_noisy": 0.004443}
+   }
+  },
+  "pythia-1b": {
+   "settings": {"model": "pythia-1b", "layers": [0, 8], "teach_rows": 260},
+   "note": "The run was planned for 512 rows and stopped at a time limit after 260.",
+   "kl": {
+    "stand_in": 0.00044,
+    "stand_in_position0_computed": 0.026321,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.00024, "stored": 0.56944},
+     "8": {"computed": 0.026063, "stored": 0.000207}
+    },
+    "rounded_4_bit": 0.021617,
+    "rounded_6_bit": 0.00118,
+    "rounded_8_bit": 7.2e-05,
+    "lanes_clean": 0.002371,
+    "lanes_noisy": 0.002553,
+    "lanes_clean_by_layer": {"0": 0.001547, "8": 0.000833}
+   },
+   "banks": {
+    "L0.qkv": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 265980, "bank_error": 0.001293, "bank_error_noisy": 0.001784},
+    "L0.o_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 265980, "bank_error": 0.00964, "bank_error_noisy": 0.01013},
+    "L0.up": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 265980, "bank_error": 0.0007928, "bank_error_noisy": 0.0009082},
+    "L0.down": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 265980, "bank_error": 0.001101, "bank_error_noisy": 0.001253},
+    "L8.qkv": {"gain": 64.0, "tiles": 768, "weights": 12582912, "gate": 16, "tokens": 265980, "bank_error": 0.001569, "bank_error_noisy": 0.002115},
+    "L8.o_proj": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 265980, "bank_error": 0.006282, "bank_error_noisy": 0.007166},
+    "L8.up": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 265980, "bank_error": 0.00146, "bank_error_noisy": 0.001975},
+    "L8.down": {"gain": 64.0, "tiles": 1024, "weights": 16777216, "gate": 16, "tokens": 265980, "bank_error": 0.003342, "bank_error_noisy": 0.00424}
+   }
+  },
+  "gpt2-medium": {
+   "settings": {"model": "gpt2-medium", "layers": [0, 12]},
+   "kl": {
+    "stand_in": 0.000264,
+    "stand_in_position0_computed": 0.001849,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.000216, "stored": 0.004919},
+     "12": {"computed": 0.001635, "stored": 5.2e-05}
+    },
+    "rounded_4_bit": 0.012533,
+    "rounded_6_bit": 0.000707,
+    "rounded_8_bit": 5.5e-05,
+    "lanes_clean": 0.003839,
+    "lanes_noisy": 0.004025,
+    "lanes_clean_by_layer": {"0": 0.002992, "12": 0.000872}
+   },
+   "banks": {
+    "L0.qkv": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.0009622, "bank_error_noisy": 0.001118},
+    "L0.o_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 523776, "bank_error": 0.02431, "bank_error_noisy": 0.02491},
+    "L0.up": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 523776, "bank_error": 0.001044, "bank_error_noisy": 0.001347},
+    "L0.down": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 523776, "bank_error": 0.008206, "bank_error_noisy": 0.008377},
+    "L12.qkv": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 16, "tokens": 523776, "bank_error": 0.00198, "bank_error_noisy": 0.002425},
+    "L12.o_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 523776, "bank_error": 0.006897, "bank_error_noisy": 0.008088},
+    "L12.up": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 523776, "bank_error": 0.001927, "bank_error_noisy": 0.002544},
+    "L12.down": {"gain": 64.0, "tiles": 256, "weights": 4194304, "gate": 16, "tokens": 523776, "bank_error": 0.004948, "bank_error_noisy": 0.006315}
+   }
+  },
+  "lfm2-350m": {
+   "settings": {"model": "lfm2-350m", "layers": [0, 8]},
+   "kl": {
+    "stand_in": 0.001129,
+    "stand_in_position0_computed": 0.006305,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.004003, "stored": 0.000354},
+     "8": {"computed": 0.002434, "stored": 0.000773}
+    },
+    "rounded_4_bit": 0.077604,
+    "rounded_6_bit": 0.004162,
+    "rounded_8_bit": 0.000251,
+    "lanes_clean": 0.012545,
+    "lanes_noisy": 0.013697,
+    "lanes_clean_by_layer": {"0": 0.009707, "8": 0.002966}
+   },
+   "banks": {
+    "L0.in_proj": {"gain": 64.0, "tiles": 192, "weights": 3145728, "gate": 32, "tokens": 523776, "bank_error": 0.004452, "bank_error_noisy": 0.005009},
+    "L0.out_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 523776, "bank_error": 0.01807, "bank_error_noisy": 0.01879},
+    "L0.w1": {"gain": 64.0, "tiles": 288, "weights": 4718592, "gate": 16, "tokens": 523776, "bank_error": 0.001791, "bank_error_noisy": 0.002405},
+    "L0.w3": {"gain": 64.0, "tiles": 288, "weights": 4718592, "gate": 16, "tokens": 523776, "bank_error": 0.001938, "bank_error_noisy": 0.0026},
+    "L0.w2": {"gain": 64.0, "tiles": 288, "weights": 4718592, "gate": 16, "tokens": 523776, "bank_error": 0.001168, "bank_error_noisy": 0.001533},
+    "L8.q_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 523776, "bank_error": 0.001838, "bank_error_noisy": 0.002432},
+    "L8.k_proj": {"gain": 64.0, "tiles": 32, "weights": 524288, "gate": 16, "tokens": 523776, "bank_error": 0.001534, "bank_error_noisy": 0.002026},
+    "L8.v_proj": {"gain": 64.0, "tiles": 32, "weights": 524288, "gate": 16, "tokens": 523776, "bank_error": 0.001508, "bank_error_noisy": 0.002},
+    "L8.out_proj": {"gain": 64.0, "tiles": 64, "weights": 1048576, "gate": 16, "tokens": 523776, "bank_error": 0.006314, "bank_error_noisy": 0.007379},
+    "L8.w1": {"gain": 64.0, "tiles": 288, "weights": 4718592, "gate": 16, "tokens": 523776, "bank_error": 0.00234, "bank_error_noisy": 0.002936},
+    "L8.w3": {"gain": 64.0, "tiles": 288, "weights": 4718592, "gate": 16, "tokens": 523776, "bank_error": 0.002495, "bank_error_noisy": 0.003147},
+    "L8.w2": {"gain": 64.0, "tiles": 288, "weights": 4718592, "gate": 16, "tokens": 523776, "bank_error": 0.002961, "bank_error_noisy": 0.003824}
+   }
+  },
+  "bitnet-2b": {
+   "settings": {"model": "bitnet-2b", "layers": [0, 15], "gates": [16, 32], "teach_rows": 196},
+   "note": "The run was planned for 512 rows and stopped at a time limit after 196.",
+   "kl": {
+    "stand_in": 0.002527,
+    "stand_in_position0_computed": 0.00553,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.005206, "stored": 0.002521},
+     "15": {"computed": 0.001282, "stored": 0.000886}
+    },
+    "rounded_4_bit": 0.001849,
+    "rounded_6_bit": 0.00188,
+    "rounded_8_bit": 0.001709,
+    "lanes_clean": 0.003885,
+    "lanes_noisy": 0.004181,
+    "lanes_clean_by_layer": {"0": 0.003642, "15": 0.001192}
+   },
+   "banks": {
+    "L0.q_proj": {"gain": 64.0, "tiles": 400, "weights": 6553600, "gate": 16, "tokens": 200508, "bank_error": 0.001192, "bank_error_noisy": 0.001615},
+    "L0.k_proj": {"gain": 64.0, "tiles": 100, "weights": 1638400, "gate": 16, "tokens": 200508, "bank_error": 0.0009691, "bank_error_noisy": 0.001311},
+    "L0.v_proj": {"gain": 64.0, "tiles": 100, "weights": 1638400, "gate": 16, "tokens": 200508, "bank_error": 0.0004313, "bank_error_noisy": 0.0005758},
+    "L0.o_proj": {"gain": 64.0, "tiles": 400, "weights": 6553600, "gate": 16, "tokens": 200508, "bank_error": 0.004454, "bank_error_noisy": 0.004733},
+    "L0.gate_proj": {"gain": 64.0, "tiles": 1080, "weights": 17694720, "gate": 16, "tokens": 200508, "bank_error": 0.0009563, "bank_error_noisy": 0.001279},
+    "L0.up_proj": {"gain": 64.0, "tiles": 1080, "weights": 17694720, "gate": 16, "tokens": 200508, "bank_error": 0.001662, "bank_error_noisy": 0.002223},
+    "L0.down_proj": {"gain": 64.0, "tiles": 1080, "weights": 17694720, "gate": 16, "tokens": 200508, "bank_error": 0.001974, "bank_error_noisy": 0.002243},
+    "L15.q_proj": {"gain": 64.0, "tiles": 400, "weights": 6553600, "gate": 16, "tokens": 200508, "bank_error": 0.001666, "bank_error_noisy": 0.002175},
+    "L15.k_proj": {"gain": 64.0, "tiles": 100, "weights": 1638400, "gate": 16, "tokens": 200508, "bank_error": 0.001315, "bank_error_noisy": 0.001716},
+    "L15.v_proj": {"gain": 64.0, "tiles": 100, "weights": 1638400, "gate": 16, "tokens": 200508, "bank_error": 0.001558, "bank_error_noisy": 0.002034},
+    "L15.o_proj": {"gain": 64.0, "tiles": 400, "weights": 6553600, "gate": 16, "tokens": 200508, "bank_error": 0.004618, "bank_error_noisy": 0.00531},
+    "L15.gate_proj": {"gain": 64.0, "tiles": 1080, "weights": 17694720, "gate": 16, "tokens": 200508, "bank_error": 0.001853, "bank_error_noisy": 0.002365},
+    "L15.up_proj": {"gain": 64.0, "tiles": 1080, "weights": 17694720, "gate": 16, "tokens": 200508, "bank_error": 0.001958, "bank_error_noisy": 0.0025},
+    "L15.down_proj": {"gain": 64.0, "tiles": 1080, "weights": 17694720, "gate": 16, "tokens": 200508, "bank_error": 0.004938, "bank_error_noisy": 0.005546}
+   }
+  },
+  "mamba-130m": {
+   "settings": {"model": "mamba-130m", "layers": [0, 12], "out_banks": ["out_proj", "x_proj"], "pilot_rows": 32, "teach_rows": 256},
+   "kl": {
+    "stand_in": 0.00156,
+    "stand_in_position0_computed": 0.001606,
+    "stand_in_by_layer": {
+     "0": {"computed": 0.00146, "stored": 0.003472},
+     "12": {"computed": 0.000143, "stored": 0.000114}
+    },
+    "rounded_4_bit": 0.176587,
+    "rounded_6_bit": 0.002556,
+    "rounded_8_bit": 0.000136,
+    "lanes_clean": 0.007971,
+    "lanes_noisy": 0.008116,
+    "lanes_clean_by_layer": {"0": 0.007593, "12": 0.000436}
+   },
+   "banks": {
+    "L0.in_proj": {"gain": 64.0, "tiles": 144, "weights": 2359296, "gate": 32, "tokens": 261888, "bank_error": 0.007441, "bank_error_noisy": 0.008199},
+    "L0.x_proj": {"gain": 32.0, "tiles": 12, "weights": 122880, "gate": 16, "tokens": 261888, "bank_error": 0.001111, "bank_error_noisy": 0.001404},
+    "L0.dt_proj": {"gain": 32.0, "tiles": 12, "weights": 73728, "gate": 32, "tokens": 261888, "bank_error": 0.001187, "bank_error_noisy": 0.001672},
+    "L0.out_proj": {"gain": 64.0, "tiles": 72, "weights": 1179648, "gate": 16, "tokens": 261888, "bank_error": 0.002174, "bank_error_noisy": 0.002549},
+    "L12.in_proj": {"gain": 64.0, "tiles": 144, "weights": 2359296, "gate": 16, "tokens": 261888, "bank_error": 0.001826, "bank_error_noisy": 0.00245},
+    "L12.x_proj": {"gain": 64.0, "tiles": 12, "weights": 122880, "gate": 16, "tokens": 261888, "bank_error": 0.001252, "bank_error_noisy": 0.001646},
+    "L12.dt_proj": {"gain": 32.0, "tiles": 12, "weights": 73728, "gate": 16, "tokens": 261888, "bank_error": 0.000503, "bank_error_noisy": 0.000968},
+    "L12.out_proj": {"gain": 64.0, "tiles": 72, "weights": 1179648, "gate": 16, "tokens": 261888, "bank_error": 0.004259, "bank_error_noisy": 0.00569}
+   }
+  },
+  "vit-b16": {
+   "settings": {"model": "vit-b16", "layers": [0, 6], "calib_rows": 256, "pilot_rows": 128, "teach_rows": 2048},
+   "kl": {
+    "stand_in": 8.5e-05,
+    "stand_in_position0_computed": 8.5e-05,
+    "stand_in_by_layer": {
+     "0": {"computed": 5.6e-05},
+     "6": {"computed": 3.2e-05}
+    },
+    "rounded_4_bit": 0.012927,
+    "rounded_6_bit": 0.000608,
+    "rounded_8_bit": 4.3e-05,
+    "lanes_clean": 0.007832,
+    "lanes_noisy": 0.008433,
+    "lanes_clean_by_layer": {"0": 0.006074, "6": 0.001237}
+   },
+   "banks": {
+    "L0.query": {"gain": 32.0, "tiles": 36, "weights": 589824, "gate": 32, "tokens": 403456, "bank_error": 0.0004398, "bank_error_noisy": 0.0005802},
+    "L0.key": {"gain": 32.0, "tiles": 36, "weights": 589824, "gate": 32, "tokens": 403456, "bank_error": 0.0006716, "bank_error_noisy": 0.0008107},
+    "L0.value": {"gain": 32.0, "tiles": 36, "weights": 589824, "gate": 32, "tokens": 403456, "bank_error": 0.0005462, "bank_error_noisy": 0.0007582},
+    "L0.o": {"gain": 64.0, "tiles": 36, "weights": 589824, "gate": 16, "tokens": 403456, "bank_error": 0.007463, "bank_error_noisy": 0.009327},
+    "L0.up": {"gain": 32.0, "tiles": 144, "weights": 2359296, "gate": 32, "tokens": 403456, "bank_error": 0.0005771, "bank_error_noisy": 0.0008181},
+    "L0.down": {"gain": 64.0, "tiles": 144, "weights": 2359296, "gate": 16, "tokens": 403456, "bank_error": 0.001404, "bank_error_noisy": 0.001736},
+    "L6.query": {"gain": 64.0, "tiles": 36, "weights": 589824, "gate": 16, "tokens": 403456, "bank_error": 0.002105, "bank_error_noisy": 0.002549},
+    "L6.key": {"gain": 64.0, "tiles": 36, "weights": 589824, "gate": 16, "tokens": 403456, "bank_error": 0.00202, "bank_error_noisy": 0.00244},
+    "L6.value": {"gain": 64.0, "tiles": 36, "weights": 589824, "gate": 16, "tokens": 403456, "bank_error": 0.002054, "bank_error_noisy": 0.002501},
+    "L6.o": {"gain": 64.0, "tiles": 36, "weights": 589824, "gate": 16, "tokens": 403456, "bank_error": 0.004875, "bank_error_noisy": 0.00559},
+    "L6.up": {"gain": 64.0, "tiles": 144, "weights": 2359296, "gate": 16, "tokens": 403456, "bank_error": 0.003102, "bank_error_noisy": 0.003624},
+    "L6.down": {"gain": 64.0, "tiles": 144, "weights": 2359296, "gate": 16, "tokens": 403456, "bank_error": 0.0003721, "bank_error_noisy": 0.0004125}
+   }
+  },
+  "resnet18": {
+   "settings": {"model": "resnet18", "layers": [2, 4], "calib_rows": 256},
+   "kl": {
+    "stand_in": 0.000171,
+    "stand_in_position0_computed": 0.000171,
+    "stand_in_by_layer": {
+     "2": {"computed": 7.6e-05},
+     "4": {"computed": 0.000103}
+    },
+    "rounded_4_bit": 0.214819,
+    "rounded_6_bit": 0.007491,
+    "rounded_8_bit": 0.000582,
+    "lanes_clean": 0.002963,
+    "lanes_noisy": 0.003231,
+    "lanes_clean_by_layer": {"2": 0.001591, "4": 0.001344}
+   },
+   "banks": {
+    "L2.conv1": {"gain": 64.0, "tiles": 5, "weights": 73728, "gate": 16, "tokens": 401408, "bank_error": 0.001195, "bank_error_noisy": 0.001619},
+    "L2.conv2": {"gain": 64.0, "tiles": 9, "weights": 147456, "gate": 16, "tokens": 401408, "bank_error": 0.001429, "bank_error_noisy": 0.001944},
+    "L2.down": {"gain": 32.0, "tiles": 1, "weights": 8192, "gate": 16, "tokens": 401408, "bank_error": 0.002019, "bank_error_noisy": 0.002669},
+    "L4.conv1": {"gain": 64.0, "tiles": 18, "weights": 294912, "gate": 16, "tokens": 100352, "bank_error": 0.0014, "bank_error_noisy": 0.00191},
+    "L4.conv2": {"gain": 64.0, "tiles": 36, "weights": 589824, "gate": 16, "tokens": 100352, "bank_error": 0.001277, "bank_error_noisy": 0.001691},
+    "L4.down": {"gain": 64.0, "tiles": 2, "weights": 32768, "gate": 16, "tokens": 100352, "bank_error": 0.003075, "bank_error_noisy": 0.003788}
+   }
+  },
+  "mobilenetv2": {
+   "settings": {"model": "mobilenetv2", "layers": [8, 14], "calib_rows": 256, "out_banks": ["expand"], "pilot_rows": 128, "teach_rows": 2048, "epochs": 2},
+   "kl": {
+    "stand_in": 0.001251,
+    "stand_in_position0_computed": 0.001251,
+    "stand_in_by_layer": {
+     "8": {"computed": 6.8e-05},
+     "14": {"computed": 0.001121}
+    },
+    "rounded_4_bit": 0.075248,
+    "rounded_6_bit": 0.003044,
+    "rounded_8_bit": 0.000316,
+    "lanes_clean": 0.246113,
+    "lanes_noisy": 0.256686,
+    "lanes_clean_by_layer": {"8": 0.001469, "14": 0.244719}
+   },
+   "banks": {
+    "L8.expand": {"gain": 64.0, "tiles": 3, "weights": 24576, "gate": 16, "tokens": 802816, "bank_error": 0.002828, "bank_error_noisy": 0.003475},
+    "L8.dw": {"gain": 64.0, "tiles": 81, "weights": 1327104, "gate": 16, "tokens": 802816, "bank_error": 0.003301, "bank_error_noisy": 0.004064},
+    "L8.project": {"gain": 64.0, "tiles": 3, "weights": 24576, "gate": 16, "tokens": 802816, "bank_error": 0.003184, "bank_error_noisy": 0.003724},
+    "L14.expand": {"gain": 128.0, "tiles": 16, "weights": 153600, "gate": 16, "tokens": 200704, "bank_error": 0.1873, "bank_error_noisy": 0.1905},
+    "L14.dw": {"gain": 64.0, "tiles": 544, "weights": 8294400, "gate": 32, "tokens": 200704, "bank_error": 0.01938, "bank_error_noisy": 0.02068},
+    "L14.project": {"gain": 128.0, "tiles": 16, "weights": 153600, "gate": 16, "tokens": 200704, "bank_error": 0.186, "bank_error_noisy": 0.1906}
+   }
+  },
+  "mobilenetv2-gain64": {
+   "settings": {"model": "mobilenetv2", "layers": [14], "gains": [64.0], "calib_rows": 256, "out_banks": ["expand"], "pilot_rows": 128, "teach_rows": 2048, "epochs": 2},
+   "kl": {"stand_in": 0.004038, "stand_in_position0_computed": 0.004038, "rounded_4_bit": 0.059818, "rounded_6_bit": 0.002295, "rounded_8_bit": 0.000246, "lanes_clean": 0.121113, "lanes_noisy": 0.122984},
+   "banks": {
+    "L14.expand": {"gain": 64.0, "tiles": 16, "weights": 153600, "gate": 16, "tokens": 200704, "bank_error": 0.1321, "bank_error_noisy": 0.1347},
+    "L14.dw": {"gain": 64.0, "tiles": 544, "weights": 8294400, "gate": 32, "tokens": 200704, "bank_error": 0.01938, "bank_error_noisy": 0.02061},
+    "L14.project": {"gain": 64.0, "tiles": 16, "weights": 153600, "gate": 32, "tokens": 200704, "bank_error": 0.05814, "bank_error_noisy": 0.06169}
+   }
+  }
+ }
+}

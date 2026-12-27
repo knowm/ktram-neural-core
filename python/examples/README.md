@@ -41,6 +41,11 @@ examples/
     sparsity.py          #   the same task as the input becomes sparse
     chain.py             #   a stage-2 bank taught from the Chapter 8 stage-1 bank's timing
     figures.py           #   the chapter's figures from the recorded or a new run
+  the-assimilation-tile/ # companion to "Chapter 11: The Assimilation Generation Tile"
+    smoke.py             #   convert and teach a small random matrix, no download
+    run_model.py         #   layers of thirteen pretrained models on tiles (GPU for the chapter's runs)
+    memristor.py         #   the symmetric pair on the MSS device, and selectorless unit crossbars
+    generation.py        #   a generation bank on the MSS device
   instructions/
     compare_instructions.ipynb
   device-physics/
@@ -56,6 +61,9 @@ smoke run, a full Fashion-MNIST comparison, and inference checkpoints.
 
 The [address timing experiments](an-address-in-time/README.md) run on a CPU. Two of the scripts
 read the banks taught by the MLP assimilation run.
+
+The [assimilation tile experiments](the-assimilation-tile/README.md) include an offline smoke run and
+CPU runs on the memristor model. The runs on pretrained models need a GPU.
 
 ## Running
 
